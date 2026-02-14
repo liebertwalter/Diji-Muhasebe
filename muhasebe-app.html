@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaliTakip Pro - Profesyonel Muhasebe Sistemi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 0;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .workspace-selector {
+            padding: 8px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--card);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            gap: 4px;
+            background: var(--card);
+            padding: 8px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 10px 20px;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-light);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-tab:hover {
+            background: var(--bg);
+        }
+
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Dashboard Cards */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .stat-title {
+            color: var(--text-light);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .stat-change {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .positive { color: var(--success); }
+        .negative { color: var(--danger); }
+
+        /* Card */
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* Forms */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-label {
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .form-input, .form-select, .form-textarea {
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 13px;
+        }
+
+        /* Table */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: var(--bg);
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--text-light);
+            border-bottom: 2px solid var(--border);
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background: var(--bg);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card);
+            border-radius: 16px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .modal-footer {
+            padding: 16px 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        /* Page Content */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Chart Container */
+        .chart-container {
+            height: 300px;
+            margin: 20px 0;
+        }
+
+        /* Permission Badge */
+        .permission-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .permission-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .permission-badge input[type="checkbox"] {
+            margin: 0;
+        }
+
+        /* Alert */
+        .alert {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .alert-info {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #93c5fd;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #6ee7b7;
+        }
+
+        .alert-warning {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+        }
+
+        /* Login Screen */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .login-header h1 {
+            font-size: 28px;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            color: var(--text-light);
+        }
+
+        /* Stats Icons */
+        .icon-income { background: #d1fae5; color: #065f46; }
+        .icon-expense { background: #fee2e2; color: #991b1b; }
+        .icon-balance { background: #dbeafe; color: #1e40af; }
+        .icon-pending { background: #fef3c7; color: #92400e; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-tabs {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        /* Edit Password Requirement */
+        .edit-warning {
+            background: #fef3c7;
+            border: 1px solid #fcd34d;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+            display: none;
+        }
+
+        .edit-warning.show {
+            display: block;
+        }
+
+        .password-input-group {
+            display: none;
+            margin-top: 12px;
+        }
+
+        .password-input-group.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h1><i class="fas fa-chart-line"></i> MaliTakip Pro</h1>
+                <p>Profesyonel Muhasebe Sistemi</p>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">E-posta</label>
+                <input type="email" id="loginEmail" class="form-input" placeholder="ornek@sirket.com">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Şifre</label>
+                <input type="password" id="loginPassword" class="form-input" placeholder="••••••••">
+            </div>
+            
+            <button class="btn btn-primary" style="width: 100%; margin-top: 20px;" onclick="login()">
+                <i class="fas fa-sign-in-alt"></i> Giriş Yap
+            </button>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-secondary" onclick="showCreateWorkspace()">
+                    <i class="fas fa-plus"></i> Yeni Oda Oluştur
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" style="display: none;">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    MaliTakip Pro
+                </div>
+                <div class="user-info">
+                    <div class="workspace-selector" onclick="showWorkspaceSettings()">
+                        <i class="fas fa-building"></i>
+                        <span id="currentWorkspaceName">Çalışma Alanım</span>
+                    </div>
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <button class="btn btn-secondary btn-sm" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Çıkış
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Navigation -->
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="showPage('dashboard')">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </button>
+                <button class="nav-tab" onclick="showPage('transactions')">
+                    <i class="fas fa-exchange-alt"></i> İşlemler
+                </button>
+                <button class="nav-tab" onclick="showPage('cari')">
+                    <i class="fas fa-users"></i> Cari Hesap
+                </button>
+                <button class="nav-tab" onclick="showPage('kasa')">
+                    <i class="fas fa-wallet"></i> Kasa/Banka
+                </button>
+                <button class="nav-tab" onclick="showPage('stok')">
+                    <i class="fas fa-boxes"></i> Stok
+                </button>
+                <button class="nav-tab" onclick="showPage('fatura')">
+                    <i class="fas fa-file-invoice"></i> Faturalar
+                </button>
+                <button class="nav-tab" onclick="showPage('ceksenet')">
+                    <i class="fas fa-money-check"></i> Çek/Senet
+                </button>
+                <button class="nav-tab" onclick="showPage('raporlar')">
+                    <i class="fas fa-chart-bar"></i> Raporlar
+                </button>
+                <button class="nav-tab" onclick="showPage('ayarlar')">
+                    <i class="fas fa-cog"></i> Ayarlar
+                </button>
+            </div>
+
+            <!-- Dashboard Page -->
+            <div id="dashboard" class="page active">
+                <div class="dashboard-grid">
+                    <div class="stat-card fade-in">
+                        <div class="stat-header">
+                            <span class="stat-title">Toplam Gelir</span>
+                            <div class="stat-icon icon-income">
+                                <i class="fas fa-arrow-up"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="totalIncome">₺0</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> Bu ay
+                        </div>
+                    </div>
+
+                    <div class="stat-card fade-in">
+                        <div class="stat-header">
+                            <span class="stat-title">Toplam Gider</span>
+                            <div class="stat-icon icon-expense">
+                                <i class="fas fa-arrow-down"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="totalExpense">₺0</div>
+                        <div class="stat-change negative">
+                            <i class="fas fa-arrow-down"></i> Bu ay
+                        </div>
+                    </div>
+
+                    <div class="stat-card fade-in">
+                        <div class="stat-header">
+                            <span class="stat-title">Net Bakiye</span>
+                            <div class="stat-icon icon-balance">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="netBalance">₺0</div>
+                        <div class="stat-change" id="netChange">
+                            <i class="fas fa-equals"></i> Durum
+                        </div>
+                    </div>
+
+                    <div class="stat-card fade-in">
+                        <div class="stat-header">
+                            <span class="stat-title">Bekleyen Ödemeler</span>
+                            <div class="stat-icon icon-pending">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="pendingPayments">₺0</div>
+                        <div class="stat-change">
+                            <span id="pendingCount">0</span> işlem
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Son İşlemler</h3>
+                        <button class="btn btn-primary btn-sm" onclick="showPage('transactions')">
+                            <i class="fas fa-plus"></i> Yeni İşlem
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tarih</th>
+                                    <th>Açıklama</th>
+                                    <th>Kategori</th>
+                                    <th>Tutar</th>
+                                    <th>Tür</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentTransactions">
+                                <tr>
+                                    <td colspan="6" style="text-align: center; color: var(--text-light);">
+                                        Henüz işlem bulunmuyor
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transactions Page -->
+            <div id="transactions" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Gelir / Gider İşlemleri</h3>
+                        <button class="btn btn-primary" onclick="showAddTransaction()">
+                            <i class="fas fa-plus"></i> Yeni İşlem Ekle
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tarih</th>
+                                    <th>Açıklama</th>
+                                    <th>Kategori</th>
+                                    <th>Tutar</th>
+                                    <th>Tür</th>
+                                    <th>Durum</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionsList">
+                                <tr>
+                                    <td colspan="7" style="text-align: center; color: var(--text-light);">
+                                        Henüz işlem bulunmuyor
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cari Hesap Page -->
+            <div id="cari" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Cari Hesaplar</h3>
+                        <button class="btn btn-primary" onclick="showAddCari()">
+                            <i class="fas fa-plus"></i> Yeni Cari Ekle
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Unvan</th>
+                                    <th>Tür</th>
+                                    <th>Telefon</th>
+                                    <th>Email</th>
+                                    <th>Borç</th>
+                                    <th>Alacak</th>
+                                    <th>Bakiye</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cariList">
+                                <tr>
+                                    <td colspan="8" style="text-align: center; color: var(--text-light);">
+                                        Henüz cari hesap bulunmuyor
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kasa/Banka Page -->
+            <div id="kasa" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Kasa ve Banka Hesapları</h3>
+                        <button class="btn btn-primary" onclick="showAddKasa()">
+                            <i class="fas fa-plus"></i> Yeni Hesap Ekle
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Hesap Adı</th>
+                                    <th>Tür</th>
+                                    <th>Para Birimi</th>
+                                    <th>Bakiye</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody id="kasaList">
+                                <tr>
+                                    <td colspan="5" style="text-align: center; color: var(--text-light);">
+                                        Henüz hesap bulunmuyor
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stok Page -->
+            <div id="stok" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Stok Yönetimi</h3>
+                        <button class="btn btn-primary" onclick="showAddStok()">
+                            <i class="fas fa-plus"></i> Yeni Ürün Ekle
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Ürün Kodu</th>
+                                    <th>Ürün Adı</th>
+                                    <th>Kategori</th>
+                                    <th>Birim</th>
+                                    <th>Miktar</th>
+                                    <th>Alış Fiyatı</th>
+                                    <th>Satış Fiyatı</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody id="stokList">
+                                <tr>
+                                    <td colspan="8" style="text-align: center; color: var(--text-light);">
+                                        Henüz ürün bulunmuyor
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fatura Page -->
+            <div id="fatura" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Fatura Yönetimi</h3>
+                        <button class="btn btn-primary" onclick="showAddFatura()">
+                            <i class="fas fa-plus"></i> Yeni Fatura Oluştur
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Fatura No</th>
+                                    <th>Tarih</th>
+                                    <th>Cari</th>
+                                    <th>Tür</th>
+                                    <th>Toplam</th>
+                                    <th>KDV</th>
+                                    <th>Genel Toplam</th>
+                                    <th>Durum</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody id="faturaList">
+                                <tr>
+                                    <td colspan="9" style="text-align: center; color: var(--text-light);">
+                                        Henüz fatura bulunmuyor
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Çek/Senet Page -->
+            <div id="ceksenet" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Çek ve Senet Takibi</h3>
+                        <button class="btn btn-primary" onclick="showAddCekSenet()">
+                            <i class="fas fa-plus"></i> Yeni Çek/Senet Ekle
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tür</th>
+                                    <th>No</th>
+                                    <th>Vade Tarihi</th>
+                                    <th>Cari</th>
+                                    <th>Tutar</th>
+                                    <th>Banka</th>
+                                    <th>Durum</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cekSenetList">
+                                <tr>
+                                    <td colspan="8" style="text-align: center; color: var(--text-light);">
+                                        Henüz çek/senet bulunmuyor
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Raporlar Page -->
+            <div id="raporlar" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Raporlar ve Analizler</h3>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Rapor Tipi</label>
+                            <select class="form-select" id="reportType">
+                                <option value="gelir-gider">Gelir-Gider Raporu</option>
+                                <option value="kategori">Kategori Bazlı Rapor</option>
+                                <option value="cari">Cari Hesap Raporu</option>
+                                <option value="kasa">Kasa/Banka Raporu</option>
+                                <option value="kar-zarar">Kâr-Zarar Tablosu</option>
+                                <option value="stok">Stok Raporu</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Başlangıç Tarihi</label>
+                            <input type="date" class="form-input" id="reportStartDate">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Bitiş Tarihi</label>
+                            <input type="date" class="form-input" id="reportEndDate">
+                        </div>
+
+                        <div class="form-group" style="display: flex; align-items: flex-end;">
+                            <button class="btn btn-primary" onclick="generateReport()">
+                                <i class="fas fa-chart-bar"></i> Rapor Oluştur
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 12px; margin-bottom: 20px;">
+                        <button class="btn btn-success" onclick="exportToExcel()">
+                            <i class="fas fa-file-excel"></i> Excel'e Aktar
+                        </button>
+                        <button class="btn btn-danger" onclick="exportToPDF()">
+                            <i class="fas fa-file-pdf"></i> PDF'e Aktar
+                        </button>
+                    </div>
+
+                    <div id="reportResults" class="table-container">
+                        <div style="text-align: center; padding: 40px; color: var(--text-light);">
+                            <i class="fas fa-chart-line" style="font-size: 48px; margin-bottom: 16px;"></i>
+                            <p>Rapor oluşturmak için yukarıdaki filtreleri kullanın</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ayarlar Page -->
+            <div id="ayarlar" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Oda Yönetimi</h3>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Oda adı: <strong id="settingsWorkspaceName"></strong></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Oda Master Şifresi (24 saat sonrası düzenlemeler için)</label>
+                        <input type="password" class="form-input" id="masterPassword" placeholder="••••••••">
+                        <button class="btn btn-primary" style="margin-top: 8px;" onclick="saveMasterPassword()">
+                            <i class="fas fa-save"></i> Master Şifreyi Kaydet
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Ekip Üyeleri</h3>
+                        <button class="btn btn-primary" onclick="showInviteMember()">
+                            <i class="fas fa-user-plus"></i> Üye Davet Et
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Ad Soyad</th>
+                                    <th>Email</th>
+                                    <th>Rol</th>
+                                    <th>Yetkiler</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teamMembers">
+                                <tr>
+                                    <td colspan="5" style="text-align: center; color: var(--text-light);">
+                                        Henüz ekip üyesi bulunmuyor
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Kategoriler</h3>
+                        <button class="btn btn-primary" onclick="showAddCategory()">
+                            <i class="fas fa-plus"></i> Yeni Kategori Ekle
+                        </button>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px;">
+                        <div id="categoriesList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transaction Modal -->
+    <div id="transactionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="transactionModalTitle">Yeni İşlem Ekle</h3>
+                <button class="close-modal" onclick="closeModal('transactionModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">İşlem Türü</label>
+                    <select class="form-select" id="transactionType">
+                        <option value="gelir">Gelir</option>
+                        <option value="gider">Gider</option>
+                    </select>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Tarih</label>
+                        <input type="date" class="form-input" id="transactionDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Tutar (₺)</label>
+                        <input type="number" class="form-input" id="transactionAmount" step="0.01" placeholder="0.00">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Kategori</label>
+                    <select class="form-select" id="transactionCategory">
+                        <option value="genel">Genel</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Açıklama</label>
+                    <textarea class="form-textarea" id="transactionDescription" placeholder="İşlem detayları..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Kasa/Banka</label>
+                    <select class="form-select" id="transactionAccount">
+                        <option value="kasa">Kasa</option>
+                    </select>
+                </div>
+
+                <div class="edit-warning" id="editWarning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Bu işlem 24 saatten eski. Değişiklik yapmak için master şifre gerekli.
+                </div>
+
+                <div class="password-input-group" id="editPasswordGroup">
+                    <label class="form-label">Master Şifre</label>
+                    <input type="password" class="form-input" id="editPassword" placeholder="Master şifreyi girin">
+                </div>
+
+                <input type="hidden" id="editTransactionId">
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('transactionModal')">İptal</button>
+                <button class="btn btn-primary" onclick="saveTransaction()">
+                    <i class="fas fa-save"></i> Kaydet
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Similar modals would be created for Cari, Kasa, Stok, Fatura, Çek/Senet, Team Member, Category -->
+    <!-- For brevity, I'll include a generic modal structure that can be reused -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <script>
+        // Data Storage
+        let currentUser = null;
+        let currentWorkspace = null;
+        let workspaces = JSON.parse(localStorage.getItem('workspaces')) || [];
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+
+        // Initialize app
+        function init() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('transactionDate').value = today;
+            document.getElementById('reportStartDate').value = new Date(new Date().setDate(1)).toISOString().split('T')[0];
+            document.getElementById('reportEndDate').value = today;
+            
+            loadCategories();
+            updateDashboard();
+        }
+
+        // Login
+        function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (!email || !password) {
+                alert('Lütfen e-posta ve şifre girin');
+                return;
+            }
+
+            // Demo kullanıcı oluştur
+            if (users.length === 0) {
+                users.push({
+                    email: email,
+                    password: password,
+                    name: email.split('@')[0],
+                    workspaces: []
+                });
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (!user) {
+                alert('Geçersiz e-posta veya şifre');
+                return;
+            }
+
+            currentUser = user;
+            
+            // Kullanıcının workspace'i varsa ilkini yükle
+            if (user.workspaces && user.workspaces.length > 0) {
+                const wsId = user.workspaces[0];
+                currentWorkspace = workspaces.find(w => w.id === wsId);
+            }
+
+            if (!currentWorkspace) {
+                // Yeni workspace oluştur
+                createDefaultWorkspace();
+            }
+
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'block';
+            
+            updateUserInfo();
+            loadWorkspaceData();
+            init();
+        }
+
+        function logout() {
+            currentUser = null;
+            currentWorkspace = null;
+            document.getElementById('loginScreen').style.display = 'flex';
+            document.getElementById('mainApp').style.display = 'none';
+        }
+
+        function createDefaultWorkspace() {
+            const workspace = {
+                id: 'ws_' + Date.now(),
+                name: currentUser.name + ' Çalışma Alanı',
+                owner: currentUser.email,
+                members: [{
+                    email: currentUser.email,
+                    role: 'owner',
+                    permissions: ['all']
+                }],
+                transactions: [],
+                cari: [],
+                kasa: [{
+                    id: 'kasa_1',
+                    name: 'Ana Kasa',
+                    type: 'kasa',
+                    currency: 'TRY',
+                    balance: 0
+                }],
+                stok: [],
+                fatura: [],
+                cekSenet: [],
+                categories: [
+                    { id: 'cat_1', name: 'Genel', type: 'gelir', color: '#10b981' },
+                    { id: 'cat_2', name: 'Satış', type: 'gelir', color: '#3b82f6' },
+                    { id: 'cat_3', name: 'Hizmet', type: 'gelir', color: '#8b5cf6' },
+                    { id: 'cat_4', name: 'Genel', type: 'gider', color: '#ef4444' },
+                    { id: 'cat_5', name: 'Maaş', type: 'gider', color: '#f59e0b' },
+                    { id: 'cat_6', name: 'Kira', type: 'gider', color: '#ec4899' },
+                    { id: 'cat_7', name: 'Malzeme', type: 'gider', color: '#6366f1' }
+                ],
+                masterPassword: '',
+                createdAt: new Date().toISOString()
+            };
+
+            workspaces.push(workspace);
+            currentWorkspace = workspace;
+            
+            if (!currentUser.workspaces) {
+                currentUser.workspaces = [];
+            }
+            currentUser.workspaces.push(workspace.id);
+            
+            localStorage.setItem('workspaces', JSON.stringify(workspaces));
+            localStorage.setItem('users', JSON.stringify(users));
+        }
+
+        function updateUserInfo() {
+            document.getElementById('currentWorkspaceName').textContent = currentWorkspace.name;
+            document.getElementById('settingsWorkspaceName').textContent = currentWorkspace.name;
+            
+            const initials = currentUser.name.split(' ').map(n => n[0]).join('').toUpperCase();
+            document.getElementById('userAvatar').textContent = initials;
+        }
+
+        function loadWorkspaceData() {
+            updateTransactionsList();
+            updateDashboard();
+            loadCategories();
+            loadCariList();
+            loadKasaList();
+            loadStokList();
+            loadFaturaList();
+            loadCekSenetList();
+            loadTeamMembers();
+        }
+
+        // Page Navigation
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+            
+            document.getElementById(pageName).classList.add('active');
+            event.target.closest('.nav-tab').classList.add('active');
+        }
+
+        // Modal Functions
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Transaction Functions
+        function showAddTransaction() {
+            document.getElementById('transactionModalTitle').textContent = 'Yeni İşlem Ekle';
+            document.getElementById('editTransactionId').value = '';
+            document.getElementById('editWarning').classList.remove('show');
+            document.getElementById('editPasswordGroup').classList.remove('show');
+            
+            // Reset form
+            document.getElementById('transactionType').value = 'gelir';
+            document.getElementById('transactionDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('transactionAmount').value = '';
+            document.getElementById('transactionCategory').value = 'genel';
+            document.getElementById('transactionDescription').value = '';
+            
+            showModal('transactionModal');
+        }
+
+        function editTransaction(id) {
+            const transaction = currentWorkspace.transactions.find(t => t.id === id);
+            if (!transaction) return;
+
+            // Check if transaction is older than 24 hours
+            const transactionDate = new Date(transaction.date);
+            const now = new Date();
+            const hoursDiff = (now - transactionDate) / (1000 * 60 * 60);
+
+            document.getElementById('transactionModalTitle').textContent = 'İşlemi Düzenle';
+            document.getElementById('editTransactionId').value = id;
+            document.getElementById('transactionType').value = transaction.type;
+            document.getElementById('transactionDate').value = transaction.date;
+            document.getElementById('transactionAmount').value = transaction.amount;
+            document.getElementById('transactionCategory').value = transaction.category;
+            document.getElementById('transactionDescription').value = transaction.description;
+            document.getElementById('transactionAccount').value = transaction.account;
+
+            if (hoursDiff > 24) {
+                document.getElementById('editWarning').classList.add('show');
+                document.getElementById('editPasswordGroup').classList.add('show');
+            } else {
+                document.getElementById('editWarning').classList.remove('show');
+                document.getElementById('editPasswordGroup').classList.remove('show');
+            }
+
+            showModal('transactionModal');
+        }
+
+        function saveTransaction() {
+            const id = document.getElementById('editTransactionId').value;
+            const type = document.getElementById('transactionType').value;
+            const date = document.getElementById('transactionDate').value;
+            const amount = parseFloat(document.getElementById('transactionAmount').value);
+            const category = document.getElementById('transactionCategory').value;
+            const description = document.getElementById('transactionDescription').value;
+            const account = document.getElementById('transactionAccount').value;
+
+            if (!date || !amount || !category) {
+                alert('Lütfen tüm zorunlu alanları doldurun');
+                return;
+            }
+
+            // Check if editing old transaction
+            if (id) {
+                const transaction = currentWorkspace.transactions.find(t => t.id === id);
+                const transactionDate = new Date(transaction.date);
+                const now = new Date();
+                const hoursDiff = (now - transactionDate) / (1000 * 60 * 60);
+
+                if (hoursDiff > 24) {
+                    const password = document.getElementById('editPassword').value;
+                    if (password !== currentWorkspace.masterPassword) {
+                        alert('Geçersiz master şifre!');
+                        return;
+                    }
+                }
+
+                // Update transaction
+                const index = currentWorkspace.transactions.findIndex(t => t.id === id);
+                currentWorkspace.transactions[index] = {
+                    ...transaction,
+                    type, date, amount, category, description, account,
+                    updatedAt: new Date().toISOString()
+                };
+            } else {
+                // Add new transaction
+                const transaction = {
+                    id: 'tr_' + Date.now(),
+                    type,
+                    date,
+                    amount,
+                    category,
+                    description,
+                    account,
+                    status: 'completed',
+                    createdAt: new Date().toISOString(),
+                    createdBy: currentUser.email
+                };
+                currentWorkspace.transactions.push(transaction);
+            }
+
+            saveWorkspace();
+            updateTransactionsList();
+            updateDashboard();
+            closeModal('transactionModal');
+        }
+
+        function deleteTransaction(id) {
+            const transaction = currentWorkspace.transactions.find(t => t.id === id);
+            const transactionDate = new Date(transaction.date);
+            const now = new Date();
+            const hoursDiff = (now - transactionDate) / (1000 * 60 * 60);
+
+            if (hoursDiff > 24) {
+                const password = prompt('Bu işlem 24 saatten eski. Silmek için master şifreyi girin:');
+                if (password !== currentWorkspace.masterPassword) {
+                    alert('Geçersiz master şifre!');
+                    return;
+                }
+            }
+
+            if (confirm('Bu işlemi silmek istediğinizden emin misiniz?')) {
+                currentWorkspace.transactions = currentWorkspace.transactions.filter(t => t.id !== id);
+                saveWorkspace();
+                updateTransactionsList();
+                updateDashboard();
+            }
+        }
+
+        function updateTransactionsList() {
+            const tbody = document.getElementById('transactionsList');
+            const recentTbody = document.getElementById('recentTransactions');
+            
+            if (currentWorkspace.transactions.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: var(--text-light);">Henüz işlem bulunmuyor</td></tr>';
+                recentTbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-light);">Henüz işlem bulunmuyor</td></tr>';
+                return;
+            }
+
+            const sortedTransactions = [...currentWorkspace.transactions].sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            tbody.innerHTML = sortedTransactions.map(t => `
+                <tr>
+                    <td>${new Date(t.date).toLocaleDateString('tr-TR')}</td>
+                    <td>${t.description}</td>
+                    <td>${getCategoryName(t.category)}</td>
+                    <td style="font-weight: 600; color: ${t.type === 'gelir' ? 'var(--success)' : 'var(--danger)'}">
+                        ${t.type === 'gelir' ? '+' : '-'}₺${t.amount.toLocaleString('tr-TR', {minimumFractionDigits: 2})}
+                    </td>
+                    <td><span class="badge badge-${t.type === 'gelir' ? 'success' : 'danger'}">${t.type === 'gelir' ? 'Gelir' : 'Gider'}</span></td>
+                    <td><span class="badge badge-success">${t.status === 'completed' ? 'Tamamlandı' : 'Beklemede'}</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-secondary" onclick="editTransaction('${t.id}')">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteTransaction('${t.id}')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+
+            // Recent transactions (last 5)
+            recentTbody.innerHTML = sortedTransactions.slice(0, 5).map(t => `
+                <tr>
+                    <td>${new Date(t.date).toLocaleDateString('tr-TR')}</td>
+                    <td>${t.description}</td>
+                    <td>${getCategoryName(t.category)}</td>
+                    <td style="font-weight: 600; color: ${t.type === 'gelir' ? 'var(--success)' : 'var(--danger)'}">
+                        ${t.type === 'gelir' ? '+' : '-'}₺${t.amount.toLocaleString('tr-TR', {minimumFractionDigits: 2})}
+                    </td>
+                    <td><span class="badge badge-${t.type === 'gelir' ? 'success' : 'danger'}">${t.type === 'gelir' ? 'Gelir' : 'Gider'}</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-secondary" onclick="editTransaction('${t.id}')">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateDashboard() {
+            const transactions = currentWorkspace.transactions || [];
+            
+            const totalIncome = transactions
+                .filter(t => t.type === 'gelir')
+                .reduce((sum, t) => sum + t.amount, 0);
+            
+            const totalExpense = transactions
+                .filter(t => t.type === 'gider')
+                .reduce((sum, t) => sum + t.amount, 0);
+            
+            const netBalance = totalIncome - totalExpense;
+
+            document.getElementById('totalIncome').textContent = '₺' + totalIncome.toLocaleString('tr-TR', {minimumFractionDigits: 2});
+            document.getElementById('totalExpense').textContent = '₺' + totalExpense.toLocaleString('tr-TR', {minimumFractionDigits: 2});
+            document.getElementById('netBalance').textContent = '₺' + netBalance.toLocaleString('tr-TR', {minimumFractionDigits: 2});
+
+            const netChangeEl = document.getElementById('netChange');
+            if (netBalance > 0) {
+                netChangeEl.innerHTML = '<i class="fas fa-arrow-up"></i> Kâr';
+                netChangeEl.className = 'stat-change positive';
+            } else if (netBalance < 0) {
+                netChangeEl.innerHTML = '<i class="fas fa-arrow-down"></i> Zarar';
+                netChangeEl.className = 'stat-change negative';
+            } else {
+                netChangeEl.innerHTML = '<i class="fas fa-equals"></i> Dengede';
+                netChangeEl.className = 'stat-change';
+            }
+
+            // Pending payments (placeholder)
+            document.getElementById('pendingPayments').textContent = '₺0';
+            document.getElementById('pendingCount').textContent = '0';
+        }
+
+        // Category Functions
+        function loadCategories() {
+            const categories = currentWorkspace.categories || [];
+            const select = document.getElementById('transactionCategory');
+            
+            // Get current transaction type
+            const type = document.getElementById('transactionType').value;
+            
+            select.innerHTML = categories
+                .filter(c => c.type === type)
+                .map(c => `<option value="${c.id}">${c.name}</option>`)
+                .join('');
+
+            // Update category list in settings
+            const categoriesList = document.getElementById('categoriesList');
+            categoriesList.innerHTML = categories.map(c => `
+                <div class="badge" style="background: ${c.color}20; color: ${c.color}; border: 1px solid ${c.color}; padding: 8px 12px;">
+                    ${c.name} (${c.type === 'gelir' ? 'Gelir' : 'Gider'})
+                </div>
+            `).join('');
+        }
+
+        function getCategoryName(id) {
+            const category = currentWorkspace.categories.find(c => c.id === id);
+            return category ? category.name : 'Genel';
+        }
+
+        // Placeholder functions for other modules
+        function loadCariList() {
+            const tbody = document.getElementById('cariList');
+            if (!currentWorkspace.cari || currentWorkspace.cari.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: var(--text-light);">Henüz cari hesap bulunmuyor</td></tr>';
+            }
+        }
+
+        function loadKasaList() {
+            const tbody = document.getElementById('kasaList');
+            const accounts = currentWorkspace.kasa || [];
+            
+            tbody.innerHTML = accounts.map(k => `
+                <tr>
+                    <td>${k.name}</td>
+                    <td><span class="badge badge-info">${k.type === 'kasa' ? 'Kasa' : 'Banka'}</span></td>
+                    <td>${k.currency}</td>
+                    <td style="font-weight: 600;">₺${k.balance.toLocaleString('tr-TR', {minimumFractionDigits: 2})}</td>
+                    <td>
+                        <button class="btn btn-sm btn-secondary">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function loadStokList() {
+            const tbody = document.getElementById('stokList');
+            if (!currentWorkspace.stok || currentWorkspace.stok.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: var(--text-light);">Henüz ürün bulunmuyor</td></tr>';
+            }
+        }
+
+        function loadFaturaList() {
+            const tbody = document.getElementById('faturaList');
+            if (!currentWorkspace.fatura || currentWorkspace.fatura.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; color: var(--text-light);">Henüz fatura bulunmuyor</td></tr>';
+            }
+        }
+
+        function loadCekSenetList() {
+            const tbody = document.getElementById('cekSenetList');
+            if (!currentWorkspace.cekSenet || currentWorkspace.cekSenet.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: var(--text-light);">Henüz çek/senet bulunmuyor</td></tr>';
+            }
+        }
+
+        function loadTeamMembers() {
+            const tbody = document.getElementById('teamMembers');
+            const members = currentWorkspace.members || [];
+            
+            tbody.innerHTML = members.map(m => `
+                <tr>
+                    <td>${m.email.split('@')[0]}</td>
+                    <td>${m.email}</td>
+                    <td><span class="badge badge-${m.role === 'owner' ? 'success' : 'info'}">${m.role === 'owner' ? 'Patron' : 'Çalışan'}</span></td>
+                    <td>${m.permissions.join(', ')}</td>
+                    <td>
+                        ${m.role !== 'owner' ? '<button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>' : ''}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Save workspace to localStorage
+        function saveWorkspace() {
+            const index = workspaces.findIndex(w => w.id === currentWorkspace.id);
+            if (index !== -1) {
+                workspaces[index] = currentWorkspace;
+                localStorage.setItem('workspaces', JSON.stringify(workspaces));
+            }
+        }
+
+        function saveMasterPassword() {
+            const password = document.getElementById('masterPassword').value;
+            if (!password) {
+                alert('Lütfen bir şifre girin');
+                return;
+            }
+            
+            currentWorkspace.masterPassword = password;
+            saveWorkspace();
+            alert('Master şifre kaydedildi!');
+        }
+
+        // Export Functions
+        function exportToExcel() {
+            alert('Excel export özelliği yakında eklenecek!');
+        }
+
+        function exportToPDF() {
+            alert('PDF export özelliği yakında eklenecek!');
+        }
+
+        function generateReport() {
+            alert('Rapor oluşturma özelliği yakında eklenecek!');
+        }
+
+        // Placeholder modal functions
+        function showAddCari() { alert('Cari ekleme özelliği yakında eklenecek!'); }
+        function showAddKasa() { alert('Kasa ekleme özelliği yakında eklenecek!'); }
+        function showAddStok() { alert('Stok ekleme özelliği yakında eklenecek!'); }
+        function showAddFatura() { alert('Fatura oluşturma özelliği yakında eklenecek!'); }
+        function showAddCekSenet() { alert('Çek/Senet ekleme özelliği yakında eklenecek!'); }
+        function showInviteMember() { alert('Üye davet özelliği yakında eklenecek!'); }
+        function showAddCategory() { alert('Kategori ekleme özelliği yakında eklenecek!'); }
+        function showWorkspaceSettings() { showPage('ayarlar'); }
+        function showCreateWorkspace() { alert('Yeni oda oluşturma özelliği yakında eklenecek!'); }
+
+        // Update category dropdown when transaction type changes
+        document.addEventListener('DOMContentLoaded', function() {
+            const typeSelect = document.getElementById('transactionType');
+            if (typeSelect) {
+                typeSelect.addEventListener('change', loadCategories);
+            }
+        });
+
+        // Initialize on load
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
